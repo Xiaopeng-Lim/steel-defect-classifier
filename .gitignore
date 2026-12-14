@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+data_raw/
+runs/*/events.out.tfevents.*.tmp
+.ipynb_checkpoints/
+*.log
