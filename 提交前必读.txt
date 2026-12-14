@@ -1,41 +1,76 @@
-提交前请按顺序完成下面 5 步（大约 20 分钟，不含录视频）
+提交前清单（更新于 2026-12-14 22:25）
 ======================================================================
 
-第 1 步　填报告封面
-  打开 report/项目设计报告.docx，在封面表格中填写：专业班级、学生姓名、学号、指导教师。
-  （封面 4 个下划线位置已做成 Word 书签，直接点进去输入即可。）
-  日期若与提交时间不符，改成实际提交月份。
+【已完成，不用再动】
 
-第 2 步　把代码推到开源平台（必须）
-  1) 在 GitHub 或 Gitee 新建一个公开仓库，例如 steel-defect-classifier；
-  2) 在本文件夹下执行（把地址换成你自己的仓库）：
-       git remote add origin https://github.com/你的账号/steel-defect-classifier.git
-       git branch -M main
-       git push -u origin main
-     仓库里已经有 7 次提交历史，符合"不接受只上传最终版本代码"的要求。
-  3) 推送完成后，把下面三处的 <your-account> 替换成真实地址：
-       - README.md 第 2 节
-       - source_repository.txt
-       - report/项目设计报告.docx 第 13.1 节参考文献 [6]
-  4) 用浏览器无痕窗口打开仓库地址，确认未登录也能访问。
+✓ 报告封面已填
+    专业班级：25大数据（本）      学生姓名：林晓鹏
+    学　　号：202311055427        指导教师：胡建华
+  见 report/项目设计报告.docx 第 1 页。
 
-第 3 步　录演示视频
-  按 video/演示视频拍摄脚本.txt 的分镜录制 7～8 分钟，命名
-  班级_钢材表面缺陷智能分类系统_演示.mp4；若用网盘，把链接和提取码写进
-  video/演示视频链接.txt。视频里必须现场打开 TensorBoard、现场上传图片出结果。
+✓ 仓库地址已写好，本地 git 已就绪
+    - 远程已配置：https://github.com/Xiaopeng-Lim/steel-defect-classifier.git
+    - 分支已改为 main，共 9 次提交（数据整理 / 训练 / 评估 / 前端 / 文档分次提交）
+    - 9 次提交的作者邮箱统一为 GitHub 免回复地址，推上去会正确关联到你的头像
+    - README.md、source_repository.txt、报告参考文献 [6] 三处链接均已替换为真实地址
+    - 现在只差最后一步 push，见下面【待办 1】
 
-第 4 步　改压缩包名字
-  把最外层文件夹和 zip 文件名里的"班级"换成你的真实班级，例如
-  23软件工程1班_钢材表面缺陷智能分类系统.zip
-  注意：文件夹名和 zip 文件名必须完全一致（这是老师要求的命名格式）。
+✓ 文件夹与压缩包已按真实班级命名
+    25大数据（本）_钢材表面缺陷智能分类系统
+  文件夹名与 zip 名完全一致，符合命名要求。
 
-第 5 步　递交前自查
-  □ 解压到一个新目录，按 README 第 3～9 节能把前端跑起来
+
+【待办 1】推送到 GitHub（约 3～8 分钟，取决于上传速度，需上传约 118 MB）
+
+  前提：你已经在 GitHub 上建好了空仓库（不要勾选 README / .gitignore / license，
+       必须完全空白，否则 push 会被拒绝）。
+
+  a) 建仓库：浏览器打开 https://github.com/new
+        Repository name: steel-defect-classifier
+        Visibility: Public
+        其余一律不勾 → Create repository
+
+  b) 进入本文件夹（有 .git 的这一层，即 steel-defect-classifier 目录），执行：
+
+        git push -u origin main
+
+     会弹出 GitHub 登录窗口（浏览器授权），登录 Xiaopeng-Lim 账号即可。
+     如果弹出的是要求输入密码，注意：GitHub 早已不支持账号密码，
+     要填 Personal Access Token（Settings → Developer settings →
+     Personal access tokens → Tokens(classic) → 勾 repo → 生成后当密码粘贴）。
+
+  c) 推完用浏览器无痕窗口打开
+        https://github.com/Xiaopeng-Lim/steel-defect-classifier
+     确认未登录状态能看到代码、9 次提交记录、README 正常显示。
+
+
+【待办 2】录演示视频（约 40 分钟，含重录）
+
+  按 video/演示视频拍摄脚本.txt 的分镜录 7～8 分钟，命名：
+        25大数据（本）_钢材表面缺陷智能分类系统_演示.mp4
+  若用网盘，把链接和提取码写进 video/演示视频链接.txt。
+
+  录之前先把两个服务开起来（各开一个终端，在项目根目录执行）：
+        D:\py3.9\python.exe src\app.py
+        D:\py3.9\python.exe -m tensorboard.main --logdir runs --port 6006
+  然后浏览器访问 http://127.0.0.1:5000 与 http://127.0.0.1:6006
+
+  视频里必须现场做到的 3 件事：
+        1) 打开 TensorBoard，看到 3 条实验的 Loss/Accuracy 曲线；
+        2) 现场上传一张图，页面实时出类别、置信度、Top-3、耗时；
+        3) 打开 runs/ 目录和 models/best_model.pth，说明日志与权重真实存在。
+
+
+【待办 3】递交前自查
+
+  □ 解压到新目录，按 README 第 3～9 节能把前端跑起来
   □ python src/predict.py --image dataset/test/scratches/xxx.jpg 能出结果
   □ tensorboard --logdir runs 能看到 3 条实验曲线
-  □ Word 报告能正常打开，图片和表格没有错位
+  □ Word 报告能正常打开，图片和表格没有错位，封面四项已填
   □ 视频/网盘链接在另一台设备上能打开
   □ 材料内容与报告里的文件名、目录名一致
+  □ 桌面上留了一份备份 zip（25大数据（本）..._备份.zip），别删
+
 
 现场验收要准备的东西
 ======================================================================
