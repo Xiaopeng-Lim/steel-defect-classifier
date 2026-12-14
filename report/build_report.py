@@ -149,10 +149,10 @@ cover = f"""
   <table class="cover-table">
     <tr><td class="k">课程名称</td><td>深度学习案例</td></tr>
     <tr><td class="k">项目名称</td><td>钢材表面缺陷智能分类系统</td></tr>
-    <tr><td class="k">专业班级</td><td><span class="cover-line">　　　　　　　　　　　　</span></td></tr>
-    <tr><td class="k">学生姓名</td><td><span class="cover-line">　　　　　　　　　　　　</span></td></tr>
-    <tr><td class="k">学　　号</td><td><span class="cover-line">　　　　　　　　　　　　</span></td></tr>
-    <tr><td class="k">指导教师</td><td><span class="cover-line">　　　　　　　　　　　　</span></td></tr>
+    <tr><td class="k">专业班级</td><td><span class="cover-line">25大数据（本）</span></td></tr>
+    <tr><td class="k">学生姓名</td><td><span class="cover-line">林晓鹏</span></td></tr>
+    <tr><td class="k">学　　号</td><td><span class="cover-line">202311055427</span></td></tr>
+    <tr><td class="k">指导教师</td><td><span class="cover-line">胡建华</span></td></tr>
   </table>
   <p class="cover-date">2026 年 12 月</p>
 </section>
@@ -929,7 +929,8 @@ Proceedings of the European Conference on Computer Vision (ECCV), 2018: 3-19.</p
 High-Performance Deep Learning Library[C]. Advances in Neural Information Processing Systems, 2019.</p>
 <p class="noindent">[5] winIT. ResNet18 ImageNet-1K 预训练权重[CP/OL].
 https://download.pytorch.org/models/resnet18-f37072fd.pth</p>
-<p class="noindent">[6] 本项目源码仓库（提交前填写真实地址）：https://github.com/&lt;账号&gt;/steel-defect-classifier</p>
+<p class="noindent">[6] 林晓鹏. steel-defect-classifier：钢材表面缺陷智能分类系统源码 [CP/OL].
+https://github.com/Xiaopeng-Lim/steel-defect-classifier</p>
 <p class="noindent">[7] benlalaraid. NEU-Surface-Defect-Classification（NEU-DET 六分类图像镜像仓库）[CP/OL].
 https://github.com/benlalaraid/NEU-Surface-Defect-Classification</p>
 

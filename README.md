@@ -20,8 +20,9 @@ ResNet18 + CBAM 注意力模型，用 TensorBoard 记录三组对照实验，并
 
 ## 2. 开源平台项目地址
 
-- 平台：GitHub / Gitee（提交前请把本仓库推送到自己的账号并替换下面的链接）
-- 项目地址：`https://github.com/<your-account>/steel-defect-classifier`
+- 平台：GitHub
+- 项目地址：`https://github.com/Xiaopeng-Lim/steel-defect-classifier`
+- 作者：林晓鹏（25大数据（本），学号 202311055427）
 - 仓库可见性：公开（或已向评阅教师授权访问）
 
 > 仓库需保留完整提交历史，至少包含数据整理、训练脚本、前端页面、报告四次以上提交。
