@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>钢材表面缺陷智能分类系统 | Steel Surface Defect Classifier</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SD</div>
+      <div class="brand-text">
+        <h1>钢材表面缺陷智能分类系统</h1>
+        <p>ResNet18 + CBAM 注意力 · NEU-DET 六类热轧带钢表面缺陷识别</p>
+      </div>
+    </div>
+    <div class="status-box">
+      <span id="status-dot" class="dot dot-wait"></span>
+      <div>
+        <div id="status-text" class="status-text">正在连接推理服务…</div>
+        <div id="model-version" class="status-sub">模型版本 —</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：上传与预览 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>① 上传待检测图像</h2>
+        <span class="hint">JPG / PNG / BMP / WEBP，单张不超过 10 MB</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <img id="preview" class="preview hidden" alt="待预测图片预览" />
+        <div id="dropzone-empty" class="dropzone-empty">
+          <div class="drop-icon">＋</div>
+          <p class="drop-title">点击选择图片，或将图片拖到此处</p>
+          <p class="drop-sub">建议使用 200×200 以上的表面图像，缺陷区域尽量完整</p>
+        </div>
+        <div id="loading-mask" class="loading-mask hidden">
+          <div class="spinner"></div>
+          <p>模型推理中…</p>
+        </div>
+      </div>
+
+      <div class="file-meta">
+        <span id="file-name">未选择文件</span>
+        <span id="file-size" class="muted"></span>
+      </div>
+
+      <div class="actions">
+        <button id="btn-pick" class="btn btn-primary" type="button">选择图片</button>
+        <button id="btn-predict" class="btn btn-accent" type="button" disabled>开始检测</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button" disabled>重新选择</button>
+        <input id="file-input" type="file" accept="image/png,image/jpeg,image/bmp,image/webp" hidden />
+      </div>
+
+      <p id="msg" class="msg hidden"></p>
+
+      <div class="samples">
+        <h3>示例图片（来自测试集，未参与训练）</h3>
+        <div id="sample-list" class="sample-list"></div>
+      </div>
+    </section>
+
+    <!-- 右：预测结果 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>② 检测结果</h2>
+        <span id="latency-badge" class="badge hidden">耗时 — ms</span>
+      </div>
+
+      <div id="result-empty" class="result-empty">
+        <p>上传图片后点击「开始检测」，结果由后端 PyTorch 模型实时推理返回。</p>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="result-main">
+          <div class="result-label">预测类别</div>
+          <div class="result-class">
+            <span id="class-cn">—</span>
+            <code id="class-en">—</code>
+          </div>
+          <div class="conf-row">
+            <span>置信度</span>
+            <strong id="confidence">—</strong>
+          </div>
+          <div class="conf-bar"><div id="conf-fill" class="conf-fill"></div></div>
+        </div>
+
+        <div class="top3">
+          <h3>Top-3 概率</h3>
+          <ul id="top3-list"></ul>
+        </div>
+
+        <div class="advice">
+          <h3>质检建议</h3>
+          <p id="advice-text">—</p>
+        </div>
+
+        <p id="low-conf-warn" class="warn hidden"></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="info-grid">
+    <div class="card small">
+      <h3>模型信息</h3>
+      <ul id="model-info-list" class="kv">
+        <li><span>模型结构</span><b id="mi-arch">—</b></li>
+        <li><span>参数量</span><b id="mi-params">—</b></li>
+        <li><span>输入尺寸</span><b id="mi-size">—</b></li>
+        <li><span>运行设备</span><b id="mi-device">—</b></li>
+        <li><span>最佳训练轮次</span><b id="mi-epoch">—</b></li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>类别体系</h3>
+      <ul id="class-list" class="class-list"></ul>
+    </div>
+    <div class="card small">
+      <h3>数据说明</h3>
+      <p class="muted small-text">
+        数据来自 NEU-DET 热轧带钢表面缺陷公开数据集（东北大学，6 类各 300 张，共 1800 张）。
+        本项目按 7:1.5:1.5 重新做分层划分，训练集 1259 张、验证集 270 张、测试集 270 张，
+        三个集合通过文件 MD5 去重，互不重叠。页面结果仅作为质检辅助，最终判定需人工复核。
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>深度学习案例项目 · 钢材表面缺陷智能分类系统</span>
+    <span>PyTorch 2.8 · Flask 3.1 · TensorBoard</span>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
