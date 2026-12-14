@@ -1,0 +1,381 @@
+{
+  "checkpoint": "models/e1_cnn_scratch_best.pth",
+  "model_name": "cnn",
+  "exp_name": "e1_cnn_scratch",
+  "best_epoch": 14,
+  "img_size": 128,
+  "num_test": 270,
+  "accuracy": 0.9889,
+  "top3_accuracy": 1.0,
+  "macro_precision": 0.989,
+  "macro_recall": 0.9889,
+  "macro_f1": 0.9889,
+  "per_class": {
+    "crazing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "inclusion": {
+      "precision": 0.9565,
+      "recall": 0.9778,
+      "f1": 0.967,
+      "support": 45
+    },
+    "patches": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "pitted_surface": {
+      "precision": 0.9778,
+      "recall": 0.9778,
+      "f1": 0.9778,
+      "support": 45
+    },
+    "rolled-in_scale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 45
+    },
+    "scratches": {
+      "precision": 1.0,
+      "recall": 0.9778,
+      "f1": 0.9888,
+      "support": 45
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      44,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      44,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      45,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      44
+    ]
+  ],
+  "num_errors": 3,
+  "avg_batch_latency_ms": 2606.9,
+  "single_image_latency_ms": 10.43,
+  "errors": [
+    {
+      "path": "dataset/test/inclusion/inclusion_6.jpg",
+      "file": "inclusion_6.jpg",
+      "true": "inclusion",
+      "pred": "pitted_surface",
+      "confidence": 0.3464,
+      "top3": [
+        {
+          "class": "pitted_surface",
+          "prob": 0.3464
+        },
+        {
+          "class": "inclusion",
+          "prob": 0.3338
+        },
+        {
+          "class": "rolled-in_scale",
+          "prob": 0.1572
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/pitted_surface/pitted_surface_87.jpg",
+      "file": "pitted_surface_87.jpg",
+      "true": "pitted_surface",
+      "pred": "inclusion",
+      "confidence": 0.7983,
+      "top3": [
+        {
+          "class": "inclusion",
+          "prob": 0.7983
+        },
+        {
+          "class": "pitted_surface",
+          "prob": 0.1489
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0311
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/scratches/scratches_4.jpg",
+      "file": "scratches_4.jpg",
+      "true": "scratches",
+      "pred": "inclusion",
+      "confidence": 0.4711,
+      "top3": [
+        {
+          "class": "inclusion",
+          "prob": 0.4711
+        },
+        {
+          "class": "scratches",
+          "prob": 0.4007
+        },
+        {
+          "class": "pitted_surface",
+          "prob": 0.0717
+        }
+      ]
+    }
+  ],
+  "high_conf_correct": [
+    {
+      "path": "dataset/test/patches/patches_242.jpg",
+      "file": "patches_242.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9961,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9961
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0015
+        },
+        {
+          "class": "pitted_surface",
+          "prob": 0.0011
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_245.jpg",
+      "file": "patches_245.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9969,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9969
+        },
+        {
+          "class": "rolled-in_scale",
+          "prob": 0.001
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0007
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_248.jpg",
+      "file": "patches_248.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9943,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9943
+        },
+        {
+          "class": "pitted_surface",
+          "prob": 0.0022
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0019
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_257.jpg",
+      "file": "patches_257.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9922,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9922
+        },
+        {
+          "class": "crazing",
+          "prob": 0.0021
+        },
+        {
+          "class": "scratches",
+          "prob": 0.002
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_269.jpg",
+      "file": "patches_269.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9948,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9948
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0018
+        },
+        {
+          "class": "crazing",
+          "prob": 0.001
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_281.jpg",
+      "file": "patches_281.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9978,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9978
+        },
+        {
+          "class": "scratches",
+          "prob": 0.001
+        },
+        {
+          "class": "rolled-in_scale",
+          "prob": 0.0004
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_284.jpg",
+      "file": "patches_284.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9946,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9946
+        },
+        {
+          "class": "crazing",
+          "prob": 0.0014
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0011
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_290.jpg",
+      "file": "patches_290.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9986,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9986
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0009
+        },
+        {
+          "class": "rolled-in_scale",
+          "prob": 0.0002
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_296.jpg",
+      "file": "patches_296.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.997,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.997
+        },
+        {
+          "class": "scratches",
+          "prob": 0.0016
+        },
+        {
+          "class": "pitted_surface",
+          "prob": 0.0004
+        }
+      ]
+    },
+    {
+      "path": "dataset/test/patches/patches_299.jpg",
+      "file": "patches_299.jpg",
+      "true": "patches",
+      "pred": "patches",
+      "confidence": 0.9913,
+      "top3": [
+        {
+          "class": "patches",
+          "prob": 0.9913
+        },
+        {
+          "class": "pitted_surface",
+          "prob": 0.0023
+        },
+        {
+          "class": "inclusion",
+          "prob": 0.0019
+        }
+      ]
+    }
+  ]
+}

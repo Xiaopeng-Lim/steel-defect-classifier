@@ -1,0 +1,9 @@
+{
+  "clean": 0.9963,
+  "bright_dark": 0.9704,
+  "bright_bright": 0.7815,
+  "blur": 0.4444,
+  "noise": 0.7444,
+  "jpeg": 0.9667,
+  "occlude": 0.9815
+}
