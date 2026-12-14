@@ -1,0 +1,30 @@
+{
+  "model_name": "resnet18_cbam",
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "class_names_cn": null,
+  "img_size": 160,
+  "exp_name": "e3_resnet18_cbam_finetune",
+  "best_epoch": 7,
+  "best_val_f1": 1.0,
+  "trainable_params": 11268438,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "source_checkpoint": "e3_resnet18_cbam_finetune_best.pth"
+}

@@ -1,0 +1,104 @@
+{
+  "source": "..\\data_raw\\NEU-Surface-Defect-Classification-main",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "per_class": {
+    "crazing": {
+      "train": 210,
+      "val": 45,
+      "test": 45,
+      "total": 300,
+      "clusters": 280,
+      "largest_cluster": 15
+    },
+    "inclusion": {
+      "train": 210,
+      "val": 45,
+      "test": 45,
+      "total": 300,
+      "clusters": 260,
+      "largest_cluster": 33
+    },
+    "patches": {
+      "train": 209,
+      "val": 45,
+      "test": 45,
+      "total": 299,
+      "clusters": 296,
+      "largest_cluster": 3
+    },
+    "pitted_surface": {
+      "train": 210,
+      "val": 45,
+      "test": 45,
+      "total": 300,
+      "clusters": 246,
+      "largest_cluster": 49
+    },
+    "rolled-in_scale": {
+      "train": 210,
+      "val": 45,
+      "test": 45,
+      "total": 300,
+      "clusters": 289,
+      "largest_cluster": 11
+    },
+    "scratches": {
+      "train": 210,
+      "val": 45,
+      "test": 45,
+      "total": 300,
+      "clusters": 270,
+      "largest_cluster": 12
+    }
+  },
+  "total": 1799,
+  "md5_duplicates_removed": 1,
+  "duplicate_list": [
+    {
+      "removed": "data/train/images/patches/patches_105.jpg",
+      "same_as": "data/train/images/patches/patches_101.jpg"
+    }
+  ],
+  "dedup": {
+    "threshold": 3,
+    "per_class": {
+      "crazing": {
+        "clusters": 280,
+        "largest": 15,
+        "near_duplicate_pairs": 114
+      },
+      "inclusion": {
+        "clusters": 260,
+        "largest": 33,
+        "near_duplicate_pairs": 536
+      },
+      "patches": {
+        "clusters": 296,
+        "largest": 3,
+        "near_duplicate_pairs": 4
+      },
+      "pitted_surface": {
+        "clusters": 246,
+        "largest": 49,
+        "near_duplicate_pairs": 1188
+      },
+      "rolled-in_scale": {
+        "clusters": 289,
+        "largest": 11,
+        "near_duplicate_pairs": 56
+      },
+      "scratches": {
+        "clusters": 270,
+        "largest": 12,
+        "near_duplicate_pairs": 102
+      }
+    },
+    "cross_split_near_duplicates_same_class": 0,
+    "cross_split_near_duplicates_any_class": 22
+  }
+}
